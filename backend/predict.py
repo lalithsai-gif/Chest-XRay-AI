@@ -5,9 +5,8 @@ from config import *
 from model import model
 from torchvision import transforms
 
-transforms=transforms.compose([
+transforms=transforms.Compose([
     transforms.Resize((Img_Size,Img_Size)),
-    transforms.Grayscale(num_out_channels=3),
     transforms.ToTensor(),
     transforms.Normalize(
         mean=[0.485,0.456,0.406],
@@ -17,9 +16,9 @@ transforms=transforms.compose([
 
 def predict(image):
     start=start_timer()
-    img=Image.convert("RGB")
+    img=image.convert("RGB")
     img=transforms(img)
-    img=img.unsqueze(0)
+    img=img.unsqueeze(0)
     img=img.to(device)
 
     with torch.no_grad():
@@ -28,8 +27,13 @@ def predict(image):
     probabilities=probabilities.cpu().numpy()
     predictions=[]
     for disease,confidence in zip(Diseases,probabilities):
-        predictions.append({"disease":disease,"confidence":round(float(confidence*100),2),"detected":confidence>=Threshold})
+        predictions.append({"disease":disease,"confidence":round(float(confidence*100),2),"detected":bool(confidence>=Threshold)})
     predictions=sorted(predictions,key=lambda x:x['confidence'],reverse=True)
+    detected=[p for p in predictions if p["detected"]]
+    if detected:
+        predictions=detected
+    else:
+        predictions=predictions[:3]
     inference_time=stop_timer(start)
 
     result={

@@ -1,4 +1,5 @@
 import torch
+import os
 
 if torch.cuda.is_available():
     device="cuda"
@@ -6,7 +7,8 @@ else:
     device="cpu"
 
 MODEL_NAME="DENSE121"
-MODEL_PATH="best_densenet121 (3).pth"
+BASE_DIR=os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH=os.path.join(BASE_DIR,"best_densenet121.pth")
 
 DATASET="NIH Dataset"
 

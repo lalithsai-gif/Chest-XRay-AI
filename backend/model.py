@@ -11,4 +11,4 @@ model.load_state_dict(torch.load(MODEL_PATH,map_location=device))
 model.to(device)
 model.eval()
 
-print(model)
+#print(model)
