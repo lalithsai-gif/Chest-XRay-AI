@@ -1003,3 +1003,10 @@ box-shadow .3s,
 transform .3s;
 
 }
+.drag{
+
+border-color:#3B82F6;
+
+background:rgba(37,99,235,.08);
+
+}
