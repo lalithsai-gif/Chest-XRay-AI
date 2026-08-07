@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    <title>MedVision AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<header class="navbar">
+
+<div class="logo">
+<div class="logo-icon">🩺</div>
+<div>
+
+<h2>MedVision AI</h2>
+
+<p>Chest Disease Detection</p>
+
+</div>
+</div>
+
+<nav>
+<a href="#">Dashboard</a>
+<a href="#">Documentation</a>
+<a href="#">GitHub</a>
+<button id="themeToggle">🌙</button>
+</nav>
+</header>
+<section class="hero">
+
+<h1>AI-powered Chest Disease Detection</h1>
+
+<p>Analyze Chest X-rays using DenseNet121 trained on NIH ChestX-ray14.</p>
+
+<div class="hero-badges">
+<span>DenseNet121</span>
+<span>ROC-AUC 0.8268</span>
+<span>FastAPI</span>
+<span>PyTorch</span>
+</div>
+
+</section>
+<main class="dashboard">
+<section class="left-panel">
+<div class="card upload-card">
+
+<h2>Upload Chest X-ray</h2>
+
+<div id="dropArea">
+<div class="upload-icon">☁</div>
+<h3>Drag & Drop Image</h3>
+<p>PNG • JPG • JPEG</p>
+
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<button id="browseBtn">Browse Files</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Image Preview</h2>
+
+<imgid="previewImage" src="" alt="Preview">
+
+<div id="fileInfo">No image selected</div>
+<button id="analyzeBtn">Analyze Chest X-ray</button>
+</div>
+
+</section>
+<section class="right-panel">
+<div class="card summary-card">
+<h2>Analysis Summary</h2>
+<div class="summary-grid">
+<div>
+
+<h4>Status</h4>
+<p id="status">Waiting...</p>
+
+</div>
+<div>
+<h4>Detected</h4>
+<p id="count">0</p>
+</div>
+<div>
+<h4>Inference</h4>
+<p id="time">--</p>
+</div>
+<div>
+<h4>Model</h4>
+<p>DenseNet121</p>
+</div>
+</div>
+</div>
+<div class="card">
+<h2>Disease Predictions</h2>
+<div id="predictionContainer">
+<p>No predictions yet.</p>
+</div>
+</div>
+<div class="card">
+<h2>Model Information</h2>
+<div class="model-grid">
+<div>Framework
+<span>PyTorch</span>
+</div>
+<div>Dataset
+<span>NIH ChestX-ray14</span>
+</div>
+
+<div>ROC-AUC
+<span>
+0.8268
+</span>
+
+</div>
+<div>
+    Image Size
+<span>
+
+224×224
+
+</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>
+Built By Lalith using
+PyTorch • FastAPI • Docker
+</p>
+<p>
+Educational & Research Purposes Only
+</p>
+</footer>
+</div>
+<script src="script.js"></script>
+<script>
+lucide.createIcons();
+</script>
+</body>
+</html>
