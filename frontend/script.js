@@ -702,46 +702,15 @@ function showError(error) {
    18. RENDER PREDICTION
 ========================================================= */
 
-function renderPrediction(
-    result,
-    clientTime
-) {
+function renderPrediction(result, clientTime) {
 
     predictionContainer.innerHTML = "";
 
+    const diseases = Array.isArray(result.predictions)
+        ? result.predictions
+        : [];
 
-    /*
-        Expected backend structure:
-
-        {
-            predictions: [
-                {
-                    disease: "Effusion",
-                    confidence: 94.3
-                }
-            ],
-
-            performance: {
-                inference_time_ms: 412
-            }
-        }
-
-        We keep the renderer defensive so
-        unexpected API responses don't crash
-        the frontend.
-    */
-
-
-    const diseases =
-        Array.isArray(result.predictions)
-            ? result.predictions
-            : [];
-
-
-    /* =====================================================
-       SORT BY CONFIDENCE
-    ===================================================== */
-
+    // Sort highest confidence first
     diseases.sort(
         (a, b) =>
             Number(b.confidence || 0) -
@@ -749,48 +718,46 @@ function renderPrediction(
     );
 
 
-    /* =====================================================
-       SUMMARY
-    ===================================================== */
+    // =====================================================
+    // DETECTED DISEASES
+    // =====================================================
 
-    const detectedDiseases =
-        diseases.filter(
-            disease =>
-                Number(disease.confidence || 0) >= 50
-        );
+    const detectedDiseases = diseases.filter(
+        disease => disease.detected === true
+    );
 
+
+    // =====================================================
+    // STATUS
+    // =====================================================
 
     if (detectedDiseases.length > 0) {
 
-        status.textContent =
-            "🔴 Abnormal";
-
-        status.className =
-            "status-danger";
+        status.textContent = "🔴 Abnormal";
+        status.className = "status-danger";
 
     } else {
 
-        status.textContent =
-            "🟢 No Significant Finding";
-
-        status.className =
-            "status-normal";
+        status.textContent = "🟢 No Finding";
+        status.className = "status-normal";
 
     }
 
+
+    // =====================================================
+    // COUNT
+    // =====================================================
 
     count.textContent =
         detectedDiseases.length;
 
 
-    /* =====================================================
-       INFERENCE TIME
-    ===================================================== */
+    // =====================================================
+    // INFERENCE TIME
+    // =====================================================
 
     const backendTime =
-        result?.performance
-            ?.inference_time_ms;
-
+        result?.performance?.["Inference Time in ms"];
 
     if (
         backendTime !== undefined &&
@@ -798,34 +765,47 @@ function renderPrediction(
     ) {
 
         time.textContent =
-            `${Number(backendTime).toFixed(0)} ms`;
+            `${Number(backendTime).toFixed(1)} ms`;
 
     } else {
 
         time.textContent =
-            `${clientTime.toFixed(0)} ms`;
+            `${clientTime.toFixed(1)} ms`;
 
     }
 
 
-    /* =====================================================
-       NO PREDICTIONS
-    ===================================================== */
+    // =====================================================
+    // MODEL INFORMATION
+    // =====================================================
 
-    if (diseases.length === 0) {
+    updateModelInformation(result);
+
+
+    // =====================================================
+    // NO DETECTIONS
+    // =====================================================
+
+    if (detectedDiseases.length === 0) {
 
         predictionContainer.innerHTML = `
 
             <div class="ai-summary">
 
                 <div class="ai-summary-title">
-                    🟢 No Significant Finding
+                    🟢 No Finding
                 </div>
 
                 <p>
-                    The model did not identify
-                    any findings above the configured
-                    confidence threshold.
+                    The model did not identify any
+                    abnormality above the configured
+                    detection threshold.
+                </p>
+
+                <p style="margin-top:12px;">
+                    This system is intended for
+                    research and educational purposes
+                    and is not a medical diagnostic tool.
                 </p>
 
             </div>
@@ -833,39 +813,31 @@ function renderPrediction(
         `;
 
         return;
-
     }
 
 
-    /* =====================================================
-       RENDER DISEASE CARDS
-    ===================================================== */
+    // =====================================================
+    // DISEASE CARDS
+    // =====================================================
 
-    diseases.forEach(
+    detectedDiseases.forEach(
         (disease, index) => {
 
-            const confidence =
-                Math.max(
-                    0,
-                    Math.min(
-                        100,
-                        Number(
-                            disease.confidence || 0
-                        )
-                    )
-                );
+            const confidence = Math.max(
+                0,
+                Math.min(
+                    100,
+                    Number(disease.confidence || 0)
+                )
+            );
 
 
             const label =
-                getConfidenceLabel(
-                    confidence
-                );
+                getConfidenceLabel(confidence);
 
 
             const card =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
 
             card.className =
@@ -888,7 +860,7 @@ function renderPrediction(
                     </h3>
 
                     <span>
-                        ${confidence.toFixed(1)}%
+                        ${confidence.toFixed(2)}%
                     </span>
 
                 </div>
@@ -916,13 +888,10 @@ function renderPrediction(
             `;
 
 
-            predictionContainer.appendChild(
-                card
-            );
+            predictionContainer.appendChild(card);
 
 
-            /* Animate progress after insertion */
-
+            // Animate progress bar
             requestAnimationFrame(() => {
 
                 const progress =
@@ -930,8 +899,12 @@ function renderPrediction(
                         ".progress-fill"
                     );
 
-                progress.style.width =
-                    `${confidence}%`;
+                if (progress) {
+
+                    progress.style.width =
+                        `${confidence}%`;
+
+                }
 
             });
 
@@ -939,16 +912,75 @@ function renderPrediction(
     );
 
 
-    /* =====================================================
-       AI SUMMARY
-    ===================================================== */
+    // =====================================================
+    // AI SUMMARY
+    // =====================================================
 
     addAISummary(
-        diseases
+        detectedDiseases
     );
 
 }
 
+function updateModelInformation(result) {
+
+    const model = result?.model;
+
+    if (!model) {
+        return;
+    }
+
+
+    // If we later add IDs to the HTML,
+    // these will automatically populate them.
+
+    const modelName =
+        document.getElementById("modelName");
+
+    const modelDataset =
+        document.getElementById("modelDataset");
+
+    const modelAUC =
+        document.getElementById("modelAUC");
+
+    const modelImageSize =
+        document.getElementById("modelImageSize");
+
+
+    if (modelName) {
+
+        modelName.textContent =
+            model.name || "DenseNet121";
+
+    }
+
+
+    if (modelDataset) {
+
+        modelDataset.textContent =
+            model.dataset || "NIH Dataset";
+
+    }
+
+
+    if (modelAUC) {
+
+        modelAUC.textContent =
+            model.roc_auc !== undefined
+                ? Number(model.roc_auc).toFixed(3)
+                : "—";
+
+    }
+
+
+    if (modelImageSize) {
+
+        modelImageSize.textContent =
+            model["Image size"] || "224×224";
+
+    }
+
+}
 
 /* =========================================================
    19. CONFIDENCE LABEL
