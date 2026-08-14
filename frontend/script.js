@@ -1,21 +1,4 @@
-/* =========================================================
-   MEDVISION AI
-   Frontend Application Logic
-========================================================= */
-
-
-/* =========================================================
-   1. CONFIGURATION
-========================================================= */
-
-// LOCAL DEVELOPMENT
-// Change this to your deployed backend URL before deployment.
-//
-// Example:
-// const API_URL = "https://your-backend.up.railway.app";
-
 const API_URL = "http://127.0.0.1:8000";
-
 
 /* =========================================================
    2. DOM ELEMENTS
