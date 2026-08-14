@@ -108,9 +108,9 @@ body.dark {
     --bg: #070d18;
     --bg-secondary: #0c1422;
 
-    --card: rgba(15, 23, 42, 0.82);
-    --card-solid: #0f172a;
-    --card-soft: #111c2d;
+    --card: rgba(10, 12, 17, 0.82);
+    --card-solid: #131418;
+    --card-soft: #0b0e11;
 
     --text: #f8fafc;
     --text-secondary: #94a3b8;
@@ -118,7 +118,7 @@ body.dark {
 
     --primary: #60a5fa;
     --primary-hover: #93c5fd;
-    --primary-light: rgba(96, 165, 250, 0.14);
+    --primary-light: rgba(13, 16, 19, 0.14);
     --primary-soft: rgba(96, 165, 250, 0.08);
 
     --cyan: #22d3ee;
@@ -136,7 +136,7 @@ body.dark {
     --info: #38bdf8;
     --info-light: rgba(56, 189, 248, 0.12);
 
-    --border: #1e293b;
+    --border: #0d0e0f;
     --border-strong: #334155;
 
     --shadow-xs: 0 2px 10px rgba(0, 0, 0, 0.18);
