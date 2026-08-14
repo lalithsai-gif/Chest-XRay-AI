@@ -56,14 +56,14 @@ a {
     --card-solid: #ffffff;
     --card-soft: #f8fafc;
 
-    --text: #0f172a;
+    --text: #0c0d0e;
     --text-secondary: #64748b;
     --text-muted: #94a3b8;
 
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
     --primary-light: #dbeafe;
-    --primary-soft: rgba(37, 99, 235, 0.09);
+    --primary-soft: rgba(15, 16, 19, 0.09);
 
     --cyan: #06b6d4;
     --purple: #7c3aed;
@@ -96,7 +96,7 @@ a {
 
     --container: 1420px;
 
-    --focus: rgba(37, 99, 235, 0.45);
+    --focus: rgba(23, 23, 24, 0.45);
 
     --transition-fast: 0.2s ease;
     --transition: 0.3s ease;
@@ -105,8 +105,8 @@ a {
 
 body.dark {
 
-    --bg: #070d18;
-    --bg-secondary: #0c1422;
+    --bg: #0f1011;
+    --bg-secondary: #0c0c0e;
 
     --card: rgba(10, 12, 17, 0.82);
     --card-solid: #131418;
