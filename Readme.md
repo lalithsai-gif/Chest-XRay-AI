@@ -1,4 +1,4 @@
-# 🩻 MedVision AI — Chest X-ray Disease Detection
+# 🩺 MedVision AI — Chest X-ray Disease Detection
 
 ### Full-Stack AI-powered Chest X-ray Analysis using DenseNet121
 
