@@ -891,7 +891,7 @@ This project demonstrates practical experience across multiple areas of software
 
 # 👨‍💻 Author
 
-## Lalith Sai
+## Lalith Sai Dabbiru
 
 **Computer Science & Engineering**
 IIIT Nuzvid
@@ -920,7 +920,7 @@ If you found this project interesting, useful, or educational, consider giving t
 
 <div align="center">
 
-### 🩻 MedVision AI
+### 🩺 MedVision AI
 
 **AI-powered Chest X-ray Disease Detection**
 
